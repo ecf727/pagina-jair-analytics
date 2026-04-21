@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eddy Calderón | Excel y Power BI</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">JAÍR ANALYTICS</div>
+      <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="inicio">
+      <div class="container">
+        <div class="hero-box">
+          <div class="section-head" style="margin-bottom:0;">
+            <small>· ANÁLISIS DE DATOS ·</small>
+            <h1>SOLUCIONES ANALÍTICAS</h1>
+            <p class="hero-subtext">
+              Transformo datos en decisiones claras, reportes ejecutivos y soluciones visuales con enfoque profesional.
+            </p>
+            <div class="hero-actions hero-cta-row">
+              <a href="#portafolio" class="btn btn-primary">Ver portafolio</a>
+              <a href="#contacto" class="btn btn-dark">Contactar ahora</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificados">
+      <div class="container">
+        <div class="section-head">
+          <small>Certificaciones</small>
+          <h2>Formación</h2>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom:22px;">
+          <button type="button" class="btn btn-dark" onclick="toggleCertificateAdmin()">
+            Administrar certificados
+          </button>
+        </div>
+
+        <div class="upload-box" id="certificateUploadBox" style="display:none; margin-bottom:28px;">
+          <div class="card">
+            <h3 style="font-size:28px; color:var(--primary); font-weight:900; margin-bottom:10px;">
+              Subir títulos y certificados en PDF
+            </h3>
+
+            <p style="color:var(--muted); line-height:1.75; margin-bottom:18px;">
+              Esta sección es solo para administrador. Aquí puedes subir tus títulos o certificados en PDF,
+              agregar nombre, descripción, fecha e institución.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="certTitle">Nombre del título o certificado</label>
+                <input type="text" id="certTitle" placeholder="Ejemplo: Excel Avanzado">
+              </div>
+
+              <div class="form-group">
+                <label for="certInstitution">Institución</label>
+                <input type="text" id="certInstitution" placeholder="Ejemplo: Universidad Fidélitas">
+              </div>
+
+              <div class="form-group">
+                <label for="certDate">Fecha</label>
+                <input type="text" id="certDate" placeholder="Ejemplo: 21/02/2025">
+              </div>
+
+              <div class="form-group">
+                <label for="certCategory">Categoría visual</label>
+                <select id="certCategory">
+                  <option value="excel-card">Excel</option>
+                  <option value="bi-card">Power BI</option>
+                  <option value="neutral-card">General</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="certDesc">Descripción</label>
+                <textarea id="certDesc" rows="4" placeholder="Descripción corta del certificado"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="certPdf">Archivo PDF</label>
+                <input type="file" id="certPdf" accept=".pdf,application/pdf">
+              </div>
+            </div>
+
+            <div class="hero-actions" style="justify-content:flex-start; margin-top:20px;">
+              <button type="button" class="btn btn-primary" onclick="handleCertificateUpload()">Subir certificado PDF</button>
+              <button type="button" class="btn btn-soft" onclick="clearCertificateInputs()">Limpiar campos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" id="certificatesList"></div>
+      </div>
+    </section>
+
+    <section id="portafolio">
+      <div class="container">
+        <div class="section-head">
+          <small>Trabajos</small>
+          <h2>Portafolio</h2>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom:22px;">
+          <button type="button" class="btn btn-dark" onclick="toggleProjectAdmin()">
+            Administración de trabajos
+          </button>
+        </div>
+
+        <div class="upload-box" id="projectUploadBox" style="display:none;">
+          <div class="card">
+            <h3 style="font-size:28px; color:var(--primary); font-weight:900; margin-bottom:10px;">
+              Subir proyectos al portafolio
+            </h3>
+            <p style="color:var(--muted); line-height:1.75;">
+              Puedes subir archivos de Excel, archivos Power BI e imágenes de vista previa.
+              Excel mostrará una vista previa de las primeras filas. El archivo .pbix se agregará como proyecto descargable.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="projectType">Tipo de proyecto</label>
+                <select id="projectType">
+                  <option value="excel">Excel</option>
+                  <option value="powerbi">Power BI</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="projectLevel">Nivel del proyecto</label>
+                <select id="projectLevel">
+                  <option value="basico">Básico</option>
+                  <option value="intermedio">Intermedio</option>
+                  <option value="avanzado">Avanzado</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="projectTitle">Nombre del proyecto</label>
+                <input type="text" id="projectTitle" placeholder="Ejemplo: Dashboard de ventas">
+              </div>
+
+              <div class="form-group">
+                <label for="projectDesc">Descripción corta</label>
+                <input type="text" id="projectDesc" placeholder="Ejemplo: análisis de KPIs y rendimiento">
+              </div>
+
+              <div class="form-group">
+                <label for="projectFiles">Archivo del proyecto</label>
+                <input type="file" id="projectFiles" accept=".xlsx,.xls,.pbix,.png,.jpg,.jpeg,.webp" multiple>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="justify-content:flex-start; margin-top:20px;">
+              <button type="button" class="btn btn-primary" onclick="handleProjectUpload()">Subir al portafolio</button>
+              <button type="button" class="btn btn-soft" onclick="clearUploadInputs()">Limpiar campos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showPortfolio('excel', this)">Excel</button>
+          <button class="tab-btn" onclick="showPortfolio('powerbi', this)">Power BI</button>
+        </div>
+
+        <div id="levels" class="levels-buttons" style="margin-top:15px; display:none;">
+          <button class="level-btn active" onclick="filterLevel('basico', this)">Básico</button>
+          <button class="level-btn" onclick="filterLevel('intermedio', this)">Intermedio</button>
+          <button class="level-btn" onclick="filterLevel('avanzado', this)">Avanzado</button>
+        </div>
+
+        <div id="portfolio-excel" class="tab-panel active">
+          <div id="portfolio-excel-list" class="grid-3">
+
+            <article class="card portfolio-card portfolio-excel" data-level="basico">
+              <div class="portfolio-icon">📦</div>
+              <h3>Inventario básico en Excel</h3>
+              <p>Práctica para controlar stock, entradas, salidas y seguimiento de productos.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('inventario-basico.png', 'Inventario básico en Excel')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Inventario básico en Excel', 25, 'Excel')">Comprar - $25</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-excel" data-level="basico">
+              <div class="portfolio-icon">📊</div>
+              <h3>Control de gastos en Excel</h3>
+              <p>Registro de ingresos, egresos, categorías y control mensual.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('control-gastos.png', 'Control de gastos en Excel')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Control de gastos en Excel', 25, 'Excel')">Comprar - $25</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-excel" data-level="intermedio">
+              <div class="portfolio-icon">💰</div>
+              <h3>Control de ingresos y egresos</h3>
+              <p>Formato para registrar entradas, salidas y balance básico.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('ingresos-egresos.png', 'Control de ingresos y egresos')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Control de ingresos y egresos', 28, 'Excel')">Comprar - $28</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-excel" data-level="intermedio">
+              <div class="portfolio-icon">🧾</div>
+              <h3>Presupuesto mensual</h3>
+              <p>Plantilla para presupuesto, gastos fijos, variables y ahorro.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('presupuesto-mensual.png', 'Presupuesto mensual')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Presupuesto mensual', 22, 'Excel')">Comprar - $22</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-excel" data-level="avanzado">
+              <div class="portfolio-icon">👥</div>
+              <h3>Control de clientes</h3>
+              <p>Registro de clientes, contactos, compras y seguimiento comercial.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('control-clientes.png', 'Control de clientes')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Control de clientes', 30, 'Excel')">Comprar - $30</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-excel" data-level="avanzado">
+              <div class="portfolio-icon">📈</div>
+              <h3>Reporte de ventas mensual</h3>
+              <p>Seguimiento de ventas por fecha, producto y resumen mensual.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('ventas-mensual.png', 'Reporte de ventas mensual')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Reporte de ventas mensual', 32, 'Excel')">Comprar - $32</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div id="portfolio-powerbi" class="tab-panel">
+          <div id="portfolio-powerbi-list" class="grid-3">
+
+            <article class="card portfolio-card portfolio-bi" data-level="basico">
+              <div class="portfolio-icon">📊</div>
+              <h3>Dashboard Logístico - Rutas y Tiempos</h3>
+              <p>Análisis de rutas, tiempos por colaborador y visualización geográfica.</p>
+              <div class="portfolio-preview">
+                <img src="dashboard1.png" alt="Dashboard Logístico Power BI">
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('dashboard1.png', 'Dashboard Logístico - Rutas y Tiempos')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard Logístico - Rutas y Tiempos', 45, 'Power BI')">Comprar - $45</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-bi" data-level="basico">
+              <div class="portfolio-icon">📈</div>
+              <h3>Dashboard KPI Operativo</h3>
+              <p>Indicadores clave, total de paradas y desempeño por colaborador.</p>
+              <div class="portfolio-preview">
+                <img src="dashboard2.png" alt="Dashboard KPI Power BI">
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('dashboard2.png', 'Dashboard KPI Operativo')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard KPI Operativo', 45, 'Power BI')">Comprar - $45</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-bi" data-level="intermedio">
+              <div class="portfolio-icon">💹</div>
+              <h3>Dashboard de ventas</h3>
+              <p>Visualización de ventas, productos, clientes y tendencias comerciales.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('ventas-bi.png', 'Dashboard de ventas')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard de ventas', 50, 'Power BI')">Comprar - $50</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-bi" data-level="intermedio">
+              <div class="portfolio-icon">💰</div>
+              <h3>Dashboard financiero</h3>
+              <p>Seguimiento de ingresos, egresos y resultados financieros.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('financiero-bi.png', 'Dashboard financiero')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard financiero', 50, 'Power BI')">Comprar - $50</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-bi" data-level="avanzado">
+              <div class="portfolio-icon">📦</div>
+              <h3>Dashboard de inventario</h3>
+              <p>Control visual de stock, entradas, salidas y movimientos.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('inventario-bi.png', 'Dashboard de inventario')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard de inventario', 48, 'Power BI')">Comprar - $48</button>
+              </div>
+            </article>
+
+            <article class="card portfolio-card portfolio-bi" data-level="avanzado">
+              <div class="portfolio-icon">🎯</div>
+              <h3>Dashboard de metas</h3>
+              <p>Comparación entre objetivos, cumplimiento y resultados obtenidos.</p>
+              <div class="portfolio-preview">Vista previa aquí</div>
+              <div class="product-actions">
+                <button class="btn btn-primary" onclick="openDemo('metas-bi.png', 'Dashboard de metas')">Ver demo interactivo</button>
+                <button class="btn btn-dark" onclick="addToCart('Dashboard de metas', 46, 'Power BI')">Comprar - $46</button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="card">
+          <div class="section-head" style="margin-bottom:20px;">
+            <small>Pago</small>
+            <h2>Carrito</h2>
+            <p>
+              Selecciona el producto y así se te facilitará el método de pago.
+            </p>
+          </div>
+
+          <div class="cart-box">
+            <div class="cart-title">
+              <h3>Carrito de compras</h3>
+              <button type="button" class="btn btn-soft" onclick="clearCart()">Vaciar carrito</button>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+              <div class="cart-empty">Todavía no hay productos seleccionados.</div>
+            </div>
+
+            <div id="cartTotal" class="cart-total">Total: $0</div>
+
+            <div class="cart-payments">
+              <div id="paypal-button-container"></div>
+              <p id="paypalStatus" class="paypal-note">
+                Agrega productos al carrito para habilitar el pago con PayPal.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-card">
+              <h3>Información de contacto</h3>
+
+              <div class="contact-buttons">
+                <a href="https://wa.me/50689854340" target="_blank" class="info-btn">
+                  <span class="info-label">📞 WhatsApp:</span>
+                  <span class="info-value">+(506)8985-4340</span>
+                </a>
+
+                <div class="info-btn">
+                  <span class="info-label">👤 Nombre - </span>
+                  <span class="info-value">Eddy Calderón</span>
+                </div>
+
+                <div class="info-btn">
+                  <span class="info-label">💼 Profesión - </span>
+                  <span class="info-value">Data Analytics</span>
+                </div>
+
+                <a href="mailto:eddy19calderon@gmail.com" class="info-btn">
+                  <span class="info-label">✉️ Correo:</span>
+                  <span class="info-value">eddy19calderon@gmail.com</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/eddy-calder%C3%B3n-b6948533b/" target="_blank" class="info-btn">
+                  <span class="info-label">🔗 Perfil:</span>
+                  <span class="info-value">LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="sendToWhatsApp(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+              </div>
+
+              <div class="form-group">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" placeholder="Escribe tu correo" required>
+              </div>
+
+              <div class="form-group">
+                <label for="numero">Número de teléfono</label>
+                <input type="tel" id="numero" placeholder="Escribe tu número" required>
+              </div>
+
+              <div class="form-group">
+                <label for="producto">Producto o servicio principal</label>
+                <input type="text" id="producto" placeholder="Se llena con el primer producto agregado" required>
+              </div>
+            </div>
+
+            <div class="contact-products">
+              <h4>Lista de productos seleccionados</h4>
+              <ul id="contactProductList">
+                <li>No hay productos agregados todavía.</li>
+              </ul>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="mensaje">Mensaje adicional</label>
+              <textarea id="mensaje" rows="5" placeholder="Contáctame y así podremos hablar sobre el proyecto"></textarea>
+            </div>
+
+            <div class="hero-actions">
+              <button type="submit" class="btn btn-primary">Enviar WhatsApp</button>
+              <button type="button" class="btn btn-dark" onclick="document.getElementById('portafolio').scrollIntoView({behavior:'smooth'})">
+                Seguir comprando
+              </button>
+            </div>
+
+            <p id="selectedService" class="selected-service"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Eddy Calderón · Análisis de Datos
+    </div>
+  </footer>
+
+  <div id="demoModal" class="demo-modal">
+    <div class="demo-box">
+      <button class="demo-close" onclick="closeDemo()">×</button>
+      <h3 id="demoTitle">Demo interactivo</h3>
+      <img id="demoImage" src="" alt="Demo del dashboard">
+    </div>
+  </div>
+
+  <div id="pdfModal" class="demo-modal">
+    <div class="demo-box pdf-box">
+      <button class="demo-close" onclick="closePdf()">×</button>
+      <h3 id="pdfTitle">Documento PDF</h3>
+
+      <div class="pdf-frame-wrap">
+        <iframe id="pdfViewer" src="" class="pdf-frame" title="Visor PDF"></iframe>
+      </div>
+
+      <div class="hero-actions" style="justify-content:center; margin-top:0;">
+        <a id="pdfOpenNewTab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Abrir PDF aparte
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=AYm1sR6zMOUL2kGvoFoHkFojvWRVq_EMS-8x1iveajIMHYdkVhYw1i4Py1wjyhpfuIpc5zSFISc3AJKg&currency=USD&components=buttons"></script>
+  <script src="script.js"></script>
+</body>
+</html>
